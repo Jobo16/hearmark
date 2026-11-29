@@ -1,5 +1,6 @@
 # BEGIN hearmark
-hearmark.jobo.ink {
+http://hearmark.jobo.ink:8080 {
+	bind 127.0.0.1
 	root * /srv/sites/hearmark
 	encode zstd gzip
 	header Cache-Control "no-cache, max-age=0, must-revalidate"

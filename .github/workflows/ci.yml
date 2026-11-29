@@ -67,6 +67,6 @@ jobs:
         run: |
           rsync -az --delete --chmod=D755,F644 dist/ hearmark-deploy@119.28.238.248:/srv/sites/hearmark/
           ssh -o IdentitiesOnly=yes hearmark-deploy@119.28.238.248 'sha256sum /srv/sites/hearmark/hearmark-package.zip'
-          curl --fail --silent --show-error --noproxy '*' --resolve hearmark.jobo.ink:443:119.28.238.248 https://hearmark.jobo.ink/manifest.json -o /tmp/hearmark-manifest.json
-          curl --fail --silent --show-error --noproxy '*' --resolve hearmark.jobo.ink:443:119.28.238.248 https://hearmark.jobo.ink/hearmark-package.zip -o /tmp/hearmark-package.zip
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 https://hearmark.jobo.ink/manifest.json -o /tmp/hearmark-manifest.json
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 https://hearmark.jobo.ink/hearmark-package.zip -o /tmp/hearmark-package.zip
           python -c "import hashlib,json,pathlib; m=json.loads(pathlib.Path('/tmp/hearmark-manifest.json').read_text()); assert hashlib.sha256(pathlib.Path('/tmp/hearmark-package.zip').read_bytes()).hexdigest()==m['sha256']"
